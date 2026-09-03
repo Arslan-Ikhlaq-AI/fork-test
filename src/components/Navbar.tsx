@@ -1,20 +1,23 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { primaryNav, brand } from "../lib/brand";
+import { brand, primaryNav } from "../lib/brand";
 import { DUR, EASE_OUT_EXPO } from "../lib/motion";
 import { Button } from "./ui/Button";
 import { Container } from "./ui/Container";
 import { Logo } from "./ui/Logo";
 
+/**
+ * Transparent at rest; on scroll it contracts into a floating bone capsule
+ * with a blurred, softly bordered surface.
+ */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 28));
 
-  // Lock the page while the mobile sheet is open.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -31,67 +34,74 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -28, opacity: 0 }}
+        initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: DUR.slow, ease: EASE_OUT_EXPO, delay: 0.1 }}
+        transition={{ duration: DUR.slow, ease: EASE_OUT_EXPO, delay: 0.12 }}
         className="fixed inset-x-0 top-0 z-50"
       >
         <div
-          className={`transition-[background-color,box-shadow,backdrop-filter,border-color] duration-[600ms] ease-[var(--ease-out-expo)] ${
-            scrolled
-              ? "border-b border-line bg-ivory/90 shadow-[0_1px_0_0_rgba(11,22,34,0.04),0_18px_40px_-32px_rgba(11,22,34,0.45)] backdrop-blur-xl backdrop-saturate-150"
-              : "border-b border-transparent bg-transparent"
+          className={`transition-[padding] duration-[650ms] ease-[var(--ease-out-expo)] ${
+            scrolled ? "pt-3" : "pt-0"
           }`}
         >
           <Container>
-            <nav
-              className={`flex items-center justify-between transition-[height] duration-[600ms] ease-[var(--ease-out-expo)] ${
-                scrolled ? "h-[68px]" : "h-header"
+            <div
+              className={`transition-[background-color,border-color,box-shadow,border-radius,padding] duration-[650ms] ease-[var(--ease-out-expo)] ${
+                scrolled
+                  ? "rounded-pill border border-line bg-bone/85 px-5 shadow-capsule backdrop-blur-xl backdrop-saturate-150 md:px-6"
+                  : "rounded-none border border-transparent bg-transparent px-0"
               }`}
-              aria-label="Primary"
             >
-              <Logo />
+              <nav
+                className={`flex items-center justify-between transition-[height] duration-[650ms] ease-[var(--ease-out-expo)] ${
+                  scrolled ? "h-[62px]" : "h-header"
+                }`}
+                aria-label="Primary"
+              >
+                <Logo />
 
-              {/* Desktop navigation */}
-              <ul className="hidden items-center gap-9 lg:flex">
-                {primaryNav.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="group relative inline-block py-2 text-[13.5px] font-medium tracking-[-0.005em] text-muted transition-colors duration-[var(--dur-fast)] hover:text-ink"
-                    >
-                      {item.label}
-                      <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-accent transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] group-hover:scale-x-100" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                {/* Desktop navigation */}
+                <ul className="hidden items-center gap-8 lg:flex">
+                  {primaryNav.map((item) => (
+                    <li key={item.label}>
+                      <a
+                        href={item.href}
+                        className="group relative inline-flex items-center gap-1.5 py-2 text-[13px] font-medium tracking-[-0.005em] text-muted transition-colors duration-[var(--dur-fast)] hover:text-ink"
+                      >
+                        <span className="size-[3px] scale-0 rounded-full bg-brass transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] group-hover:scale-100" />
+                        {item.label}
+                        <span className="pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-gradient-to-r from-brass to-moss transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] group-hover:scale-x-100" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="flex items-center gap-2 md:gap-5">
-                <a
-                  href="#contact"
-                  className="hidden text-[13.5px] font-medium text-muted transition-colors duration-[var(--dur-fast)] hover:text-ink md:inline-block"
-                >
-                  Contact
-                </a>
-                <span className="hidden h-5 w-px bg-line lg:block" />
-                {/* Wrapper owns the responsive display so it never collides
-                    with the button's own `inline-flex`. */}
-                <span className="hidden sm:block">
-                  <Button href="#consultation">Book a Consultation</Button>
-                </span>
+                <div className="flex items-center gap-2 md:gap-4">
+                  <a
+                    href="#contact"
+                    className="hidden text-[13px] font-medium text-muted transition-colors duration-[var(--dur-fast)] hover:text-ink md:inline-block"
+                  >
+                    Contact
+                  </a>
+                  <span className="hidden h-4 w-px bg-line-strong lg:block" />
+                  {/* Wrapper owns the responsive display so it never collides
+                      with the button's own `inline-flex`. */}
+                  <span className="hidden sm:block">
+                    <Button href="#consultation">Book a Consultation</Button>
+                  </span>
 
-                <button
-                  type="button"
-                  onClick={() => setOpen(true)}
-                  aria-label="Open menu"
-                  aria-expanded={open}
-                  className="grid size-11 place-items-center rounded-full border border-line-strong bg-surface/60 text-ink backdrop-blur-sm transition-colors duration-[var(--dur-fast)] hover:border-accent/40 hover:text-accent lg:hidden"
-                >
-                  <Menu className="size-[18px]" />
-                </button>
-              </div>
-            </nav>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(true)}
+                    aria-label="Open menu"
+                    aria-expanded={open}
+                    className="grid size-11 place-items-center rounded-full border border-line-strong bg-surface/60 text-ink backdrop-blur-sm transition-colors duration-[var(--dur-fast)] hover:border-brass/50 hover:text-moss lg:hidden"
+                  >
+                    <Menu className="size-[18px]" strokeWidth={1.6} />
+                  </button>
+                </div>
+              </nav>
+            </div>
           </Container>
         </div>
       </motion.header>
@@ -106,25 +116,22 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[60] lg:hidden"
+          className="fixed inset-0 z-[80] lg:hidden"
           initial="hidden"
           animate="visible"
           exit="hidden"
         >
           <motion.div
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/45 backdrop-blur-sm"
             variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
             transition={{ duration: DUR.base }}
             onClick={onClose}
           />
 
           <motion.div
-            className="grain absolute inset-x-0 top-0 overflow-hidden rounded-b-frame border-b border-line bg-ivory pb-10 pt-5 shadow-frame"
-            variants={{
-              hidden: { y: "-100%" },
-              visible: { y: "0%" },
-            }}
-            transition={{ duration: 0.62, ease: EASE_OUT_EXPO }}
+            className="grain absolute inset-x-0 top-0 overflow-hidden rounded-b-frame-lg border-b border-line bg-bone pb-10 pt-5 shadow-frame"
+            variants={{ hidden: { y: "-100%" }, visible: { y: "0%" } }}
+            transition={{ duration: 0.64, ease: EASE_OUT_EXPO }}
           >
             <Container>
               <div className="flex h-[52px] items-center justify-between">
@@ -133,21 +140,21 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close menu"
-                  className="grid size-11 place-items-center rounded-full border border-line-strong text-ink transition-colors duration-[var(--dur-fast)] hover:border-accent/40 hover:text-accent"
+                  className="grid size-11 place-items-center rounded-full border border-line-strong text-ink transition-colors duration-[var(--dur-fast)] hover:border-brass/50 hover:text-moss"
                 >
-                  <X className="size-[18px]" />
+                  <X className="size-[18px]" strokeWidth={1.6} />
                 </button>
               </div>
 
               <motion.ul
                 className="mt-8 flex flex-col"
-                variants={{ visible: { transition: { staggerChildren: 0.055, delayChildren: 0.12 } } }}
+                variants={{ visible: { transition: { staggerChildren: 0.055, delayChildren: 0.14 } } }}
               >
                 {primaryNav.map((item, i) => (
                   <motion.li
                     key={item.label}
                     variants={{
-                      hidden: { opacity: 0, y: 16 },
+                      hidden: { opacity: 0, y: 18 },
                       visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT_EXPO } },
                     }}
                     className="border-b border-line/70 last:border-b-0"
@@ -155,10 +162,10 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                     <a
                       href={item.href}
                       onClick={onClose}
-                      className="flex items-baseline justify-between py-4 font-display text-[28px] tracking-[-0.02em] text-ink transition-colors duration-[var(--dur-fast)] hover:text-accent"
+                      className="flex items-baseline justify-between py-4 font-display text-[30px] tracking-[-0.02em] text-ink transition-colors duration-[var(--dur-fast)] hover:text-moss"
                     >
                       {item.label}
-                      <span className="eyebrow text-faint">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="micro text-brass">{String(i + 1).padStart(2, "0")}</span>
                     </a>
                   </motion.li>
                 ))}
@@ -168,7 +175,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 className="mt-8 flex flex-col gap-3"
                 variants={{
                   hidden: { opacity: 0, y: 14 },
-                  visible: { opacity: 1, y: 0, transition: { delay: 0.34, duration: 0.5, ease: EASE_OUT_EXPO } },
+                  visible: { opacity: 1, y: 0, transition: { delay: 0.36, duration: 0.5, ease: EASE_OUT_EXPO } },
                 }}
               >
                 <Button href="#consultation" size="lg" className="w-full">
@@ -176,9 +183,9 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 </Button>
                 <a
                   href={`tel:${brand.phone.replace(/[^\d]/g, "")}`}
-                  className="inline-flex items-center justify-center gap-2 py-2 text-[13.5px] font-medium text-muted"
+                  className="inline-flex items-center justify-center gap-2 py-2 text-[13px] font-medium text-muted"
                 >
-                  <Phone className="size-[14px] text-accent" />
+                  <Phone className="size-[14px] text-brass" strokeWidth={1.7} />
                   {brand.phone}
                 </a>
               </motion.div>

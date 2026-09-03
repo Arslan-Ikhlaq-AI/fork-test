@@ -24,7 +24,7 @@ export function SmartImage({
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
   return (
-    <div className={`relative overflow-hidden bg-ink-700 ${className}`}>
+    <div className={`relative overflow-hidden bg-ink-800 ${className}`}>
       {status !== "failed" && (
         <img
           src={src}
@@ -45,21 +45,21 @@ export function SmartImage({
           className="grain absolute inset-0 grid place-items-center"
           style={{
             background:
-              "radial-gradient(120% 100% at 20% 0%, #1c3346 0%, #101f2e 45%, #0a1420 100%)",
+              "radial-gradient(120% 100% at 20% 0%, #1e4234 0%, #12281f 46%, #081410 100%)",
           }}
         >
           <div
             className="grid-lines absolute inset-0 mask-fade-edges opacity-70"
             style={
               {
-                "--grid-color": "rgba(247,244,238,0.055)",
+                "--grid-color": "rgba(246,243,234,0.05)",
                 "--grid-size": "54px",
               } as React.CSSProperties
             }
           />
           <div
             className="absolute -left-1/4 top-1/4 size-[70%] rounded-full opacity-50 blur-3xl"
-            style={{ background: "radial-gradient(circle, var(--color-accent) 0%, transparent 65%)" }}
+            style={{ background: "radial-gradient(circle, var(--color-moss) 0%, transparent 65%)" }}
           />
           {status === "failed" && label && (
             <span className="eyebrow relative z-10 max-w-[70%] text-center text-muted-invert">

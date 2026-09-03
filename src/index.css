@@ -12,7 +12,7 @@
   }
 
   body {
-    background-color: var(--color-ivory);
+    background-color: var(--color-bone);
     color: var(--color-text);
     font-family: var(--font-sans);
     font-weight: 400;
@@ -24,17 +24,17 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+    background: color-mix(in oklab, var(--color-brass) 32%, transparent);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-moss);
     outline-offset: 3px;
     border-radius: 4px;
   }
 
-  /* Instrument Serif has no bold weight — never let the browser fake one. */
+  /* Instrument Serif ships a single weight — never let the browser fake bold. */
   .font-display,
   [class*="font-display"] {
     font-weight: 400;
@@ -51,7 +51,16 @@
     font-weight: 600;
   }
 
-  /* Fine film grain — makes flat areas feel like print rather than screen */
+  /* Smallest label — index numerals, captions */
+  .micro {
+    font-size: var(--text-micro);
+    line-height: var(--text-micro--line-height);
+    letter-spacing: var(--text-micro--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Fine film grain — makes flat areas read as print rather than screen */
   .grain::after {
     content: "";
     position: absolute;
@@ -59,20 +68,25 @@
     pointer-events: none;
     opacity: 0.4;
     mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
   }
 
   /* Hairline grid, faded out toward the edges */
   .grid-lines {
     background-image:
-      linear-gradient(to right, var(--grid-color, rgba(11, 22, 34, 0.035)) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-color, rgba(11, 22, 34, 0.035)) 1px, transparent 1px);
-    background-size: var(--grid-size, 76px) var(--grid-size, 76px);
+      linear-gradient(to right, var(--grid-color, rgba(15, 29, 22, 0.035)) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-color, rgba(15, 29, 22, 0.035)) 1px, transparent 1px);
+    background-size: var(--grid-size, 82px) var(--grid-size, 82px);
   }
 
   .mask-fade-edges {
-    -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 42%, #000 32%, transparent 100%);
-    mask-image: radial-gradient(ellipse 78% 62% at 50% 42%, #000 32%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 64% at 50% 42%, #000 28%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 64% at 50% 42%, #000 28%, transparent 100%);
+  }
+
+  /* Duotone treatment that pulls any photograph into the brand palette */
+  .duotone {
+    filter: saturate(0.72) contrast(1.04);
   }
 
   .text-balance {
@@ -82,10 +96,24 @@
   .text-pretty {
     text-wrap: pretty;
   }
+
+  /* Marquee for the capability band */
+  @keyframes marquee-x {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .animate-marquee {
+    animation: marquee-x var(--marquee-duration, 46s) linear infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
   }
 }

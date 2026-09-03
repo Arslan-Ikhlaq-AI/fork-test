@@ -1,33 +1,42 @@
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "ghost" | "invert" | "outline-invert";
+type Variant = "primary" | "ghost" | "invert" | "quiet-invert";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn relative inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-pill font-semibold " +
-  "transition-[transform,box-shadow,background-color,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-out-expo)] " +
-  "will-change-transform hover:-translate-y-[2px] active:translate-y-0";
+  "group/btn relative inline-flex select-none items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap " +
+  "rounded-pill font-semibold transition-[transform,box-shadow,border-color,color] " +
+  "duration-[var(--dur-base)] ease-[var(--ease-out-expo)] will-change-transform " +
+  "hover:-translate-y-[2px] active:translate-y-0";
 
 const variants: Record<Variant, string> = {
-  // Midnight fill — the page's single loudest element.
+  /* Pine fill — the page's single loudest element. */
   primary:
-    "bg-ink text-text-invert shadow-[0_10px_24px_-14px_rgba(11,22,34,0.75)] " +
-    "hover:bg-ink-700 hover:shadow-[0_18px_38px_-16px_rgba(11,22,34,0.55)]",
-  // Quiet companion on light surfaces.
+    "bg-ink text-text-invert shadow-[0_10px_26px_-16px_rgba(8,21,15,0.85)] " +
+    "hover:shadow-[0_20px_40px_-18px_rgba(8,21,15,0.6)]",
+  /* Quiet companion on light surfaces. */
   ghost:
-    "border border-line-strong bg-surface/70 text-text backdrop-blur-sm " +
-    "hover:border-accent/40 hover:bg-surface hover:text-accent hover:shadow-soft",
-  // Ivory fill on dark surfaces.
-  invert:
-    "bg-ivory text-ink hover:bg-white hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)]",
-  "outline-invert":
-    "border border-line-invert text-text-invert hover:border-accent-400/60 hover:bg-white/[0.04] hover:text-white",
+    "border border-line-strong bg-surface/60 text-text backdrop-blur-sm " +
+    "hover:border-brass/50 hover:text-moss hover:shadow-soft",
+  /* Bone fill on dark surfaces. */
+  invert: "bg-bone text-ink hover:shadow-[0_20px_44px_-20px_rgba(0,0,0,0.75)]",
+  /* Outlined on dark surfaces. */
+  "quiet-invert":
+    "border border-line-invert text-text-invert hover:border-brass/50 hover:text-brass-200",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-[13.5px] tracking-[-0.01em]",
-  lg: "h-[54px] px-7 text-[14.5px] tracking-[-0.01em]",
+  md: "h-11 px-5 text-[13px] tracking-[-0.005em]",
+  lg: "h-[54px] px-7 text-[14px] tracking-[-0.005em]",
+};
+
+/** Fill that sweeps up from the bottom edge on hover, behind the label. */
+const sweep: Record<Variant, string> = {
+  primary: "bg-moss-600",
+  ghost: "bg-bone-200",
+  invert: "bg-brass-200",
+  "quiet-invert": "bg-white/[0.06]",
 };
 
 export function Button({
@@ -41,18 +50,16 @@ export function Button({
   href?: string;
   variant?: Variant;
   size?: Size;
-  /** Renders a trailing arrow that slides on hover. */
+  /** Trailing arrow that slides on hover. */
   arrow?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <a href={href} className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}>
-      {/* Soft teal halo, revealed only on hover. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-pill opacity-0 transition-opacity duration-[var(--dur-base)] group-hover/btn:opacity-100"
-        style={{ boxShadow: "0 0 0 1px color-mix(in oklab, var(--color-accent) 35%, transparent), 0 0 28px -6px color-mix(in oklab, var(--color-accent) 45%, transparent)" }}
+        className={`absolute inset-0 origin-bottom scale-y-0 transition-transform duration-[520ms] ease-[var(--ease-out-expo)] group-hover/btn:scale-y-100 ${sweep[variant]}`}
       />
       <span className="relative">{children}</span>
       {arrow && (

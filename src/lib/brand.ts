@@ -47,4 +47,16 @@ export const images = {
     src: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=80",
     alt: "A medical team collaborating in a professional environment",
   },
+  /** Secondary hero inset — overlaps the main frame's lower-left corner. */
+  heroInset: {
+    src: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80",
+    alt: "A physician speaking with a patient",
+  },
 } as const;
+
+/** Three short qualitative marks under the hero CTAs. No statistics, no logos. */
+export const heroMarks = [
+  "U.S.-based team",
+  "Specialty-specific coders",
+  "Practice-owned data",
+] as const;

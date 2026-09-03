@@ -2,58 +2,48 @@ import { motion } from "framer-motion";
 
 /**
  * Page atmosphere: two very slow drifting glows, a hairline grid faded at the
- * edges, and a film grain. Deliberately near-invisible — it exists to keep
- * large ivory areas from reading as flat.
+ * edges, and film grain. Deliberately near-invisible — it exists so large bone
+ * areas don't read as flat paint.
  */
 export function AmbientBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Warm ivory base with a cool lift toward the top-right */}
+      {/* Warm bone base, cooling very slightly toward the foot of the section */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "linear-gradient(178deg, #ffffff 0%, var(--color-ivory) 38%, #f6f2ea 100%)",
+          background: "linear-gradient(176deg, #ffffff 0%, var(--color-bone) 42%, #f0ebdf 100%)",
         }}
       />
 
       <div
         className="grid-lines absolute inset-0 mask-fade-edges"
-        style={{ "--grid-size": "84px" } as React.CSSProperties}
+        style={{ "--grid-size": "88px" } as React.CSSProperties}
       />
 
-      {/* Teal glow — top right */}
+      {/* Moss glow — top right */}
       <motion.div
-        className="absolute -right-[12%] -top-[22%] size-[46rem] rounded-full blur-[120px]"
+        className="absolute -right-[14%] -top-[24%] size-[48rem] rounded-full blur-[130px]"
         style={{
           background:
-            "radial-gradient(circle, color-mix(in oklab, var(--color-accent) 26%, transparent) 0%, transparent 68%)",
+            "radial-gradient(circle, color-mix(in oklab, var(--color-moss) 22%, transparent) 0%, transparent 68%)",
         }}
-        animate={{ x: [0, 44, -18, 0], y: [0, 30, 60, 0], scale: [1, 1.06, 0.98, 1] }}
-        transition={{ duration: 34, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ x: [0, 46, -16, 0], y: [0, 32, 62, 0], scale: [1, 1.06, 0.97, 1] }}
+        transition={{ duration: 36, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Navy haze — lower left */}
+      {/* Brass warmth — lower left, keeps the bone from going grey */}
       <motion.div
-        className="absolute -bottom-[26%] -left-[16%] size-[40rem] rounded-full blur-[130px]"
+        className="absolute -bottom-[28%] -left-[18%] size-[42rem] rounded-full blur-[140px]"
         style={{
           background:
-            "radial-gradient(circle, color-mix(in oklab, var(--color-ink) 16%, transparent) 0%, transparent 70%)",
+            "radial-gradient(circle, color-mix(in oklab, var(--color-brass) 26%, transparent) 0%, transparent 70%)",
         }}
-        animate={{ x: [0, 36, 8, 0], y: [0, -28, -10, 0] }}
-        transition={{ duration: 42, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ x: [0, 38, 10, 0], y: [0, -30, -12, 0] }}
+        transition={{ duration: 44, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Brass whisper — keeps the ivory warm rather than grey */}
-      <div
-        className="absolute left-[38%] top-[8%] size-[30rem] rounded-full opacity-40 blur-[140px]"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in oklab, var(--color-brass) 22%, transparent) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="grain absolute inset-0 opacity-[0.55]" />
+      <div className="grain absolute inset-0 opacity-[0.5]" />
     </div>
   );
 }

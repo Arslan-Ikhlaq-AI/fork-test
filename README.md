@@ -43,26 +43,33 @@ composition never collapses.
 
 ---
 
-## Design system
+## Design system — "Pine & Bone"
 
-**Color** — deep navy/midnight as the primary, warm ivory as the ground, a single
-deep teal accent used sparingly, and a whisper of brass in hairlines to keep the
-ivory warm rather than grey. The page runs light (hero, trust strip) then inverts
-to midnight (preview section, footer).
+**Color** — deep pine (near-black green) as the primary, warm bone as the ground,
+and two accents with distinct jobs: **moss** is functional (links, hover states,
+the italic headline) and **brass** is decorative (hairlines, index numerals,
+italic emphasis on dark, the logo pip). The result reads private-banking /
+premium-consulting rather than generic healthcare blue. The page runs light
+through the hero and trust strip, then inverts to pine for the preview section
+and footer.
 
 **Type** — *Instrument Serif* for editorial display, *Manrope* for everything
 else. Both load from Google Fonts with Georgia / system-ui fallbacks. Headline
-lines are set large but tightly tracked, with the third line in italic.
+lines are set large and tightly tracked, with the third line in moss italic.
 
 **Motion** — one shared timing system in `src/lib/motion.ts`. Transform + opacity
 only. The load sequence runs header → eyebrow → headline (line-by-line out of a
-mask) → copy → CTAs, with the hero image revealed by a clip-path wipe over a
-slow scale-down. Scroll adds parallax on the hero image, staggered section
-reveals, and hover micro-interactions on buttons, nav links and cards.
+mask) → brass rule → copy → CTAs → marks, with the hero image revealed by a
+clip-path wipe over a slow scale-down. Scroll adds counter-parallax between the
+main frame and the inset photograph, staggered section reveals, a brass read-
+progress rule, and hover micro-interactions on buttons, nav links and cards.
 `MotionConfig reducedMotion="user"` honours the OS reduced-motion setting.
 
-**Background** — two very slow drifting radial glows, a hairline grid masked at
-the edges, and a fine SVG grain. Deliberately near-invisible.
+**Background** — two very slow drifting radial glows (moss and brass), a hairline
+grid masked at the edges, and a fine SVG grain. Deliberately near-invisible.
+
+**Photography** — every image carries a `duotone` filter plus a soft-light moss
+wash, so mixed stock shots still read as one set.
 
 ---
 
@@ -70,12 +77,13 @@ the edges, and a fine SVG grain. Deliberately near-invisible.
 
 ```
 src/components/
-  Navbar.tsx           header + full-screen mobile sheet
-  Hero.tsx             the centrepiece
-  TrustStrip.tsx       capability band below the hero
+  Navbar.tsx           transparent header that contracts into a floating capsule
+  Hero.tsx             the centrepiece — two frames, caption strip, side rail
+  TrustStrip.tsx       ruled capability band below the hero
   SectionPreview.tsx   "Your Revenue Cycle. Handled With Care."
-  Footer.tsx
-  ui/                  Button · Container · Logo · Reveal · SmartImage · AmbientBackground
+  Footer.tsx           columns + bled ghost wordmark
+  ui/                  Button · Container · Logo · Reveal · SmartImage
+                       AmbientBackground · ScrollProgress · CornerMarks
 ```
 
 Verified at **1440px**, **768px** and **390px**. Mobile is re-laid-out, not
