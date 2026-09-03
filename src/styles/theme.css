@@ -1,0 +1,111 @@
+/* ==========================================================================
+   BRAND THEME — single source of truth
+   --------------------------------------------------------------------------
+   Palette: "Pine & Bone" — deep evergreen, warm bone, brass.
+   Reads as premium healthcare + private-banking rather than generic
+   healthcare blue. Change the values here to re-skin the entire site.
+
+   Every token is exposed to Tailwind as a utility, e.g.
+     --color-ink        ->  bg-ink / text-ink / border-ink
+     --font-display     ->  font-display
+     --radius-frame     ->  rounded-frame
+     --shadow-lift      ->  shadow-lift
+   ========================================================================== */
+
+@theme {
+  /* ---------- PRIMARY — deep pine, near-black ----------------------------- */
+  --color-ink: #08150f;        /* deepest surface — footer */
+  --color-ink-800: #0b1c15;    /* dark section ground */
+  --color-ink-700: #10261d;    /* elevated dark surface */
+  --color-ink-600: #17342a;    /* dark card / hairline base */
+  --color-ink-500: #244838;    /* dark hairlines, dividers */
+
+  /* ---------- SECONDARY — warm bone --------------------------------------- */
+  --color-bone: #faf8f2;       /* page background */
+  --color-bone-200: #f2eee3;   /* alt surface, bands */
+  --color-bone-300: #e6dfd0;   /* warm hairline */
+  --color-surface: #ffffff;    /* cards on light */
+
+  /* ---------- ACCENT — moss (functional: links, states, marks) ------------ */
+  --color-moss: #2f6b54;
+  --color-moss-600: #245544;
+  --color-moss-400: #4f9077;
+  --color-moss-200: #b3d2c3;
+
+  /* ---------- ACCENT — brass (decorative: rules, numerals, emphasis) ------ */
+  --color-brass: #b8914f;
+  --color-brass-400: #d3b57e;
+  --color-brass-200: #ecdfc2;
+
+  /* ---------- TEXT -------------------------------------------------------- */
+  --color-text: #0f1d16;         /* primary on light */
+  --color-muted: #566158;        /* secondary on light */
+  --color-faint: #8b948b;        /* tertiary / labels */
+  --color-text-invert: #f6f3ea;  /* primary on dark */
+  --color-muted-invert: #9aa79e; /* secondary on dark */
+
+  /* ---------- BORDERS ----------------------------------------------------- */
+  --color-line: rgba(15, 29, 22, 0.10);
+  --color-line-strong: rgba(15, 29, 22, 0.17);
+  --color-line-invert: rgba(246, 243, 234, 0.13);
+
+  /* ---------- TYPOGRAPHY -------------------------------------------------- */
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Editorial display scale (fluid) */
+  --text-display-xl: clamp(2.75rem, 5.4vw, 4.9rem);
+  --text-display-xl--line-height: 0.96;
+  --text-display-xl--letter-spacing: -0.025em;
+
+  --text-display-lg: clamp(2.1rem, 3.9vw, 3.5rem);
+  --text-display-lg--line-height: 1.02;
+  --text-display-lg--letter-spacing: -0.022em;
+
+  --text-display-md: clamp(1.7rem, 2.4vw, 2.15rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.018em;
+
+  --text-display-sm: clamp(1.35rem, 1.8vw, 1.6rem);
+  --text-display-sm--line-height: 1.16;
+  --text-display-sm--letter-spacing: -0.014em;
+
+  /* UI scale */
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.75;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.2em;
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1.3;
+  --text-micro--letter-spacing: 0.16em;
+
+  /* ---------- RADIUS ------------------------------------------------------ */
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-frame: 26px;
+  --radius-frame-lg: 36px;
+
+  /* ---------- SHADOWS ----------------------------------------------------- */
+  --shadow-soft: 0 2px 4px -2px rgba(8, 21, 15, 0.06), 0 12px 28px -12px rgba(8, 21, 15, 0.16);
+  --shadow-lift: 0 4px 10px -6px rgba(8, 21, 15, 0.10), 0 26px 50px -22px rgba(8, 21, 15, 0.24);
+  --shadow-frame: 0 44px 96px -44px rgba(8, 21, 15, 0.52), 0 8px 24px -14px rgba(8, 21, 15, 0.22);
+  --shadow-glass: 0 20px 44px -22px rgba(8, 21, 15, 0.38);
+  --shadow-capsule: 0 1px 0 0 rgba(255, 255, 255, 0.6) inset, 0 10px 30px -14px rgba(8, 21, 15, 0.3);
+
+  /* ---------- LAYOUT ------------------------------------------------------ */
+  --container-shell: 1280px;   /* max-w-shell */
+  --spacing-header: 5.5rem;    /* h-header */
+}
+
+/* ---------- MOTION + RHYTHM (plain CSS custom properties) ----------------- */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+
+  --section-y: clamp(5.5rem, 9.5vw, 9rem);
+}
